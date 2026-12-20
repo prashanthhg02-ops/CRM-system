@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <title>Northstar CRM — Customers</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/" aria-label="Northstar CRM home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>northstar<span class="brand-light">crm</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="#overview" id="overview-link"><span class="nav-icon">▦</span> Overview</a>
+        <a class="nav-link active" href="#customers" id="customers-link"><span class="nav-icon">♙</span> Customers <span class="nav-count" id="nav-count">0</span></a>
+        <a class="nav-link" href="#pipeline"><span class="nav-icon">◈</span> Pipeline</a>
+        <a class="nav-link" href="#reports"><span class="nav-icon">▥</span> Reports</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">✦</div>
+          <strong>Need a hand?</strong>
+          <p>Make the most of your customer workspace.</p>
+          <a href="mailto:support@example.com">Visit help center <span>↗</span></a>
+        </div>
+        <button class="profile-button" type="button" aria-label="Current user: Alex Morgan">
+          <span class="avatar avatar-indigo">AM</span>
+          <span class="profile-copy"><strong>Alex Morgan</strong><small>Workspace admin</small></span>
+          <span class="profile-menu">···</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong>Customers</strong></div>
+        <div class="topbar-actions">
+          <button class="icon-button" aria-label="Help">?</button>
+          <button class="icon-button notification-button" aria-label="Notifications">♧<span></span></button>
+          <span class="topbar-divider"></span>
+          <span class="avatar avatar-indigo top-avatar">AM</span>
+        </div>
+      </header>
+
+      <section class="page-content" id="customers">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> CUSTOMER RELATIONSHIPS</div>
+            <h1>Customers</h1>
+            <p class="page-subtitle">Keep track of your people, deals, and next big opportunity.</p>
+          </div>
+          <button class="primary-button" id="add-customer"><span class="plus">+</span> Add customer</button>
+        </div>
+
+        <section class="metric-grid" aria-label="Customer metrics">
+          <article class="metric-card">
+            <div class="metric-top"><span>Total customers</span><span class="metric-icon icon-blue">♙</span></div>
+            <div class="metric-value" id="metric-customers">—</div>
+            <div class="metric-caption"><span class="metric-neutral">Across your workspace</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Pipeline value</span><span class="metric-icon icon-violet">$</span></div>
+            <div class="metric-value" id="metric-pipeline">—</div>
+            <div class="metric-caption"><span class="metric-neutral">Total opportunity value</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Open leads</span><span class="metric-icon icon-amber">↗</span></div>
+            <div class="metric-value" id="metric-leads">—</div>
+            <div class="metric-caption"><span class="metric-neutral">Ready for a follow-up</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Customers won</span><span class="metric-icon icon-green">✓</span></div>
+            <div class="metric-value" id="metric-won">—</div>
+            <div class="metric-caption"><span class="metric-neutral">In your customer base</span></div>
+          </article>
+        </section>
+
+        <section class="pipeline-card" aria-label="Sales pipeline">
+          <div class="pipeline-heading">
+            <div><h2>Deal pipeline</h2><p>See how opportunities are moving along</p></div>
+            <button class="text-button" id="pipeline-filter">View customers <span>→</span></button>
+          </div>
+          <div class="pipeline-stages" id="pipeline-stages"></div>
+        </section>
+
+        <section class="customer-panel">
+          <div class="table-heading">
+            <div><h2>All customers <span class="total-pill" id="table-count">0</span></h2><p>A complete list of your customer relationships</p></div>
+            <button class="secondary-button export-button" id="export-button"><span>↓</span> Export</button>
+          </div>
+          <div class="table-toolbar">
+            <label class="search-box">
+              <span class="search-icon">⌕</span>
+              <input id="search-input" type="search" placeholder="Search customers..." aria-label="Search customers">
+              <kbd>⌘ K</kbd>
+            </label>
+            <label class="filter-box"><span class="filter-icon">☷</span>
+              <select id="stage-filter" aria-label="Filter by stage">
+                <option value="">All stages</option>
+                <option>Lead</option><option>Qualified</option><option>Negotiation</option><option>Customer</option>
+              </select>
+              <span class="select-chevron">⌄</span>
+            </label>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr>
+                <th class="company-col">COMPANY</th><th>STAGE</th><th>CONTACT</th><th>DEAL VALUE</th><th>OWNER</th><th>LAST CONTACT</th><th><span class="sr-only">Actions</span></th>
+              </tr></thead>
+              <tbody id="customer-rows"></tbody>
+            </table>
+            <div class="empty-state hidden" id="empty-state">
+              <span class="empty-icon">⌕</span><strong>No customers found</strong><p>Try a different search or add a new customer.</p>
+              <button class="text-button" id="clear-filters">Clear filters</button>
+            </div>
+          </div>
+          <footer class="table-footer"><span id="results-label">Showing 0 customers</span><div class="pagination"><button disabled aria-label="Previous page">‹</button><button class="current-page" aria-current="page">1</button><button disabled aria-label="Next page">›</button></div></footer>
+        </section>
+        <footer class="page-footer"><span>© 2026 Northstar CRM</span><span>Made for better relationships <span class="heart">♥</span></span></footer>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="customer-dialog" id="customer-dialog" aria-labelledby="dialog-title">
+    <form id="customer-form">
+      <div class="dialog-heading">
+        <div><span class="eyebrow"><span class="eyebrow-dot"></span> CUSTOMER RECORD</span><h2 id="dialog-title">Add customer</h2><p>Keep the important details all in one place.</p></div>
+        <button class="dialog-close" type="button" id="close-dialog" aria-label="Close dialog">×</button>
+      </div>
+      <input type="hidden" id="customer-id">
+      <div class="form-grid">
+        <label class="form-field"><span>Company name <i>*</i></span><input name="company" required maxlength="120" placeholder="e.g. Acme Studio"></label>
+        <label class="form-field"><span>Contact person <i>*</i></span><input name="contact" required maxlength="120" placeholder="e.g. Olivia Rhye"></label>
+        <label class="form-field"><span>Email address <i>*</i></span><input name="email" type="email" required maxlength="254" placeholder="name@company.com"></label>
+        <label class="form-field"><span>Phone number</span><input name="phone" type="tel" maxlength="40" placeholder="+1 (555) 000-0000"></label>
+        <label class="form-field"><span>Pipeline stage <i>*</i></span><select name="stage" required><option>Lead</option><option>Qualified</option><option>Negotiation</option><option>Customer</option></select></label>
+        <label class="form-field"><span>Deal value <i>*</i></span><div class="input-prefix"><span>$</span><input name="value" type="number" min="0" max="1000000000" step="0.01" value="0" required></div></label>
+        <label class="form-field"><span>Account owner <i>*</i></span><input name="owner" required maxlength="100" value="Alex Morgan"></label>
+        <label class="form-field"><span>Last contact</span><input name="lastContact" type="date"></label>
+        <label class="form-field full-width"><span>Notes</span><textarea name="notes" rows="3" maxlength="2000" placeholder="Add helpful context about this relationship..."></textarea></label>
+      </div>
+      <div class="form-error hidden" id="form-error" role="alert"></div>
+      <div class="dialog-actions"><button class="secondary-button" type="button" id="cancel-dialog">Cancel</button><button class="primary-button" type="submit" id="save-customer">Save customer</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
